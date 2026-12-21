@@ -1,4 +1,4 @@
-import { View } from "nsh";
+import { Progress as NshProgress } from "nsh/base";
 import { useUiTheme } from "../ui-context";
 import type { AppTheme } from "../tokens";
 
@@ -6,6 +6,7 @@ export type ProgressProps = {
   theme?: AppTheme;
   value: number;
   accessibilityLabel: string;
+  indeterminate?: boolean;
 };
 
 export function Progress(props: ProgressProps) {
@@ -17,23 +18,21 @@ export function Progress(props: ProgressProps) {
   };
 
   return (
-    <View
+    <NshProgress
+      value={props.indeterminate ? undefined : pct()}
+      indeterminate={Boolean(props.indeterminate)}
       accessibilityLabel={props.accessibilityLabel}
-      style={{
+      trackStyle={{
         height: 8,
         borderRadius: 4,
         backgroundColor: theme().colors.border,
         overflow: "hidden",
       }}
-    >
-      <View
-        style={{
-          width: `${pct()}%`,
-          height: 8,
-          borderRadius: 4,
-          backgroundColor: theme().colors.primary,
-        }}
-      />
-    </View>
+      indicatorStyle={{
+        height: 8,
+        borderRadius: 4,
+        backgroundColor: theme().colors.primary,
+      }}
+    />
   );
 }

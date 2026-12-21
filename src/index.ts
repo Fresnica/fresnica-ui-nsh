@@ -5,6 +5,7 @@ export { FresnicaUiProvider, setUiLocale, setUiTheme, useUiLocale, useUiTheme } 
 export type { AppTheme, ButtonVariant, ColorToken, ControlSize, FieldState, StateViewTone, ThemeMode, ThemeResolver } from "./tokens";
 export { resolveTheme, themes } from "./theme";
 export { generatedTokens, nativeColorRoles, nativeThemeColors, semanticColorRoles } from "./generated-token-contract";
+// Core 15 primitives (1:1 contract with @fresnica/ui-native)
 export type { ButtonProps } from "./components/Button";
 export { Button } from "./components/Button";
 export type { FieldProps } from "./components/Field";
@@ -35,3 +36,16 @@ export type { ProgressProps } from "./components/Progress";
 export { Progress } from "./components/Progress";
 export type { Segment, SegmentedControlProps } from "./components/SegmentedControl";
 export { SegmentedControl } from "./components/SegmentedControl";
+// Proposed extensions (RFC pending upstream review in Pixman022/fresnica-ui)
+export type { CardProps, CardVariant } from "./components/Card";
+export { Card } from "./components/Card";
+export type { ChipProps, ChipVariant } from "./components/Chip";
+export { Chip } from "./components/Chip";
+export type { DialogProps } from "./components/Dialog";
+export { Dialog } from "./components/Dialog";
+export type { SearchFieldProps } from "./components/SearchField";
+export { SearchField } from "./components/SearchField";
+export type { SwitchRowProps } from "./components/SwitchRow";
+export { SwitchRow } from "./components/SwitchRow";
+export type { ToastProps, ToastTone } from "./components/Toast";
+export { Toast } from "./components/Toast";

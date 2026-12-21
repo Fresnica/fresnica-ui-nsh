@@ -2,6 +2,9 @@ import { Text, View, mount, signal } from "nsh";
 import { Window } from "nsh/desktop";
 import {
   Button,
+  Card,
+  Chip,
+  Dialog,
   Divider,
   Field,
   FresnicaUiProvider,
@@ -12,10 +15,13 @@ import {
   Modal,
   Progress,
   Screen,
+  SearchField,
   SegmentedControl,
   Skeleton,
   StateView,
   StatusBadge,
+  SwitchRow,
+  Toast,
   Typography,
   enUS,
   themes,
@@ -34,9 +40,16 @@ function App() {
   const actionCount = signal(0);
   const modalOpen = signal(false);
   const modalCloseCount = signal(0);
+  const dialogOpen = signal(false);
+  const dialogCloseCount = signal(0);
   const fieldVal = signal("");
   const disabledFieldVal = signal("Locked");
+  const searchVal = signal("");
   const selectedSeg = signal("first");
+  const switchOn = signal(false);
+  const chipSelected = signal(false);
+  const selectChipCount = signal(0);
+  const toastVisible = signal(true);
 
   const activeTheme = () => (mode() === "dark" ? themes.dark : themes.light);
   const activeLocale = (): UiLocale => {
@@ -70,7 +83,7 @@ function App() {
           <Button label="Locale EN" variant="secondary" size="sm" onPress={() => localeKey.set("en")} />
         </View>
 
-        <Text>{`Counters: press=${pressCount()} back=${backCount()} icon=${iconCount()} row=${rowCount()} action=${actionCount()} close=${modalCloseCount()}`}</Text>
+        <Text>{`Counters: press=${pressCount()} back=${backCount()} icon=${iconCount()} row=${rowCount()} action=${actionCount()} close=${modalCloseCount()} dclose=${dialogCloseCount()} schip=${selectChipCount()}`}</Text>
 
         <View style={{ gap: 8 }}>
           <Button label="Primary btn" variant="primary" size="lg" onPress={() => pressCount.set(pressCount() + 1)} />
@@ -106,6 +119,14 @@ function App() {
           onChange={(v) => disabledFieldVal.set(v)}
         />
 
+        <SearchField
+          value={searchVal()}
+          placeholder="Search assets"
+          clearAccessibilityLabel="Clear search"
+          onChange={(v) => searchVal.set(v)}
+        />
+        <Text>{`Search: ${searchVal()}`}</Text>
+
         <SegmentedControl
           accessibilityLabel="View mode"
           segments={[
@@ -117,7 +138,24 @@ function App() {
         />
         <Text>{`Segment: ${selectedSeg()}`}</Text>
 
-        <View>
+        <Card variant="default">
+          <Text>{"Default card content"}</Text>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Chip
+              label="Filter chip"
+              selected={chipSelected()}
+              onPress={() => chipSelected.set(!chipSelected())}
+            />
+            <Chip
+              label="Select pill"
+              variant="select"
+              onPress={() => selectChipCount.set(selectChipCount() + 1)}
+            />
+          </View>
+          <Text>{`Chip: ${chipSelected() ? "on" : "off"}`}</Text>
+        </Card>
+
+        <Card variant="grouped">
           <ListRow
             title="Interactive row"
             description="Tap to increment"
@@ -138,15 +176,38 @@ function App() {
           <ListRow
             title="Static row"
             description="No press handler"
+          />
+          <SwitchRow
+            title="Hide balances"
+            description="Toggle privacy"
+            checked={switchOn()}
+            onChange={(v) => switchOn.set(v)}
+          />
+          <SwitchRow
+            title="Locked switch"
+            checked={false}
+            disabled={true}
+            onChange={() => switchOn.set(true)}
             last={true}
           />
-        </View>
+        </Card>
+        <Text>{`Switch: ${switchOn() ? "on" : "off"}`}</Text>
+
+        <If when={toastVisible()}>
+          <Toast
+            message="Saved changes"
+            tone="positive"
+            dismissAccessibilityLabel="Dismiss toast"
+            onDismiss={() => toastVisible.set(false)}
+          />
+        </If>
 
         <Button label="Open modal" onPress={() => modalOpen.set(true)} />
         <Modal
           visible={modalOpen()}
           title="Sample Sheet"
           headerTrailing={<Text>{"HeaderExtra"}</Text>}
+          footer={<Text>{"Sheet footer"}</Text>}
           onRequestClose={() => {
             modalCloseCount.set(modalCloseCount() + 1);
             modalOpen.set(false);
@@ -154,6 +215,20 @@ function App() {
         >
           <Text>{"Sheet body content"}</Text>
         </Modal>
+
+        <Button label="Open dialog" onPress={() => dialogOpen.set(true)} />
+        <Dialog
+          visible={dialogOpen()}
+          role="alertdialog"
+          title="Confirm Action"
+          description="Proceed with reset?"
+          closeAccessibilityLabel="Close dialog"
+          actions={<Button label="Confirm reset" size="sm" onPress={() => dialogOpen.set(false)} />}
+          onRequestClose={() => {
+            dialogCloseCount.set(dialogCloseCount() + 1);
+            dialogOpen.set(false);
+          }}
+        />
 
         <InlineMessage tone="info" message="Info message" />
         <InlineMessage tone="success" message="Success message" />
@@ -171,6 +246,7 @@ function App() {
         <Progress value={-1} accessibilityLabel="Clamped low" />
         <Progress value={2} accessibilityLabel="Clamped high" />
         <Progress value={Number.NaN} accessibilityLabel="Clamped NaN" />
+        <Progress value={0} indeterminate={true} accessibilityLabel="Indeterminate progress" />
 
         <Skeleton accessibilityLabel="Loading skeleton" height={12} />
 

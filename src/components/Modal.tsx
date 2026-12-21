@@ -1,5 +1,6 @@
 import { Scroll, Text, View, type JSX } from "nsh";
-import { Button as NshButton, Sheet } from "nsh/base";
+import { Button as NshButton, Sheet, type SheetDetent } from "nsh/base";
+import type { StyleProp, ViewStyle } from "nsh/types";
 import { useUiLocale, useUiTheme } from "../ui-context";
 import type { AppTheme } from "../tokens";
 
@@ -14,6 +15,11 @@ export type ModalProps = {
   closeIcon?: JSX.Element;
   maxHeight?: number | `${number}%`;
   scrollMaxHeight?: number;
+  detents?: SheetDetent[];
+  detent?: SheetDetent;
+  onDetentChange?: (event: { detent: SheetDetent }) => void;
+  footer?: JSX.Element;
+  footerStyle?: StyleProp<ViewStyle>;
 };
 
 export function Modal(props: ModalProps) {
@@ -28,6 +34,11 @@ export function Modal(props: ModalProps) {
       closeOnBackdropPress={true}
       closeOnEscape={true}
       grabber={true}
+      detents={props.detents}
+      detent={props.detent}
+      onDetentChange={props.onDetentChange}
+      footer={props.footer}
+      footerStyle={props.footerStyle}
       accessibilityLabel={props.title}
       onOpenChange={(e) => {
         if (!e.open) props.onRequestClose();

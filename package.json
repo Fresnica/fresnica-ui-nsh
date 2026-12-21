@@ -1,6 +1,6 @@
 {
   "name": "fresnica-ui-nsh",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "NSH 0.10+ adapter for the Fresnica design system (aligned 1:1 with @fresnica/ui-native)",
   "license": "MIT",
   "type": "module",

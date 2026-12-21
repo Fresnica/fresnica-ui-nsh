@@ -1,5 +1,5 @@
-import { Text, View } from "nsh";
-import { Button as NshButton } from "nsh/base";
+import { Text } from "nsh";
+import { Tab, Tabs } from "nsh/base";
 import { useUiTheme } from "../ui-context";
 import type { AppTheme } from "../tokens";
 
@@ -16,8 +16,15 @@ export type SegmentedControlProps = {
 export function SegmentedControl(props: SegmentedControlProps) {
   const theme = () => useUiTheme(props.theme);
   return (
-    <View
+    <Tabs
+      orientation="horizontal"
       accessibilityLabel={props.accessibilityLabel}
+      indicatorStyle={{
+        top: 3,
+        bottom: 3,
+        borderRadius: 9,
+        backgroundColor: theme().colors.surface,
+      }}
       style={{
         minHeight: 50,
         padding: 3,
@@ -31,11 +38,16 @@ export function SegmentedControl(props: SegmentedControlProps) {
         {(seg) => {
           const selected = () => seg().key === props.selectedKey;
           return (
-            <NshButton
+            <Tab
+              selected={selected()}
               accessibilityLabel={`${props.accessibilityLabel}, ${seg().label}`}
               onPress={() => props.onChange(seg().key)}
+              selectedStyle={{
+                backgroundColor: theme().colors.surface,
+              }}
               activeStyle={{ opacity: 0.85 }}
               style={{
+                zIndex: 1,
                 minHeight: 44,
                 minWidth: 44,
                 flex: 1,
@@ -56,10 +68,10 @@ export function SegmentedControl(props: SegmentedControlProps) {
               >
                 {seg().label}
               </Text>
-            </NshButton>
+            </Tab>
           );
         }}
       </Each>
-    </View>
+    </Tabs>
   );
 }
