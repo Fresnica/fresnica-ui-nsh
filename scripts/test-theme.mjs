@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { generatedTokens, nativeThemeColors } from '../src/generated-token-contract.ts';
+
+assert.equal(generatedTokens.sizes.controlBase, 48);
+assert.equal(generatedTokens.sizes.controlCompact, 36);
+assert.equal(generatedTokens.sizes.controlLg, 56);
+assert.equal(generatedTokens.radii.control, 12);
+assert.equal(generatedTokens.radii.base, 16);
+assert.equal(generatedTokens.radii.lg, 24);
+assert.equal(generatedTokens.radii.pill, 9999);
+assert.equal(generatedTokens.typography.body, 14);
+assert.equal(generatedTokens.typography.supporting, 13);
+assert.equal(generatedTokens.typography.action, 15);
+assert.equal(generatedTokens.typography.sectionTitle, 18);
+assert.equal(generatedTokens.typography.screenTitle, 20);
+assert.equal(generatedTokens.typography.display, 48);
+assert.equal(nativeThemeColors.dark.contentBody, '#e8efeb');
+assert.equal(nativeThemeColors.light.contentBody, '#1a1c1d');
+const themeSrc = fs.readFileSync(new URL('../src/theme.ts', import.meta.url), 'utf8');
+assert.match(themeSrc, /statusBarStyle: 'dark-content'/);
+assert.match(themeSrc, /statusBarStyle: 'light-content'/);
+assert.match(themeSrc, /resolveTheme/);
+console.log('Theme resolution checks passed');

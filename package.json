@@ -1,0 +1,13 @@
+{
+  "name": "fresnica-ui-nsh",
+  "version": "1.1.0",
+  "description": "NSH 0.10+ adapter for the Fresnica design system (aligned 1:1 with @fresnica/ui-native)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test:theme": "node --experimental-strip-types scripts/test-theme.mjs",
+    "test:contrast": "node --experimental-strip-types scripts/check-native-contrast.mjs",
+    "test:contracts": "node scripts/test-component-contracts.mjs",
+    "test": "npm run test:theme && npm run test:contrast && npm run test:contracts"
+  }
+}
