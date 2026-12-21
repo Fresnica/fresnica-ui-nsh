@@ -1,4 +1,4 @@
-import { effect, signal, type JSX } from "nsh";
+import { signal, type JSX } from "nsh";
 import type { AppTheme } from "./tokens";
 import { themes } from "./theme";
 import { enUS, type UiLocale } from "./locales";
@@ -11,6 +11,9 @@ export type FresnicaUiProviderProps = {
 
 const currentTheme = signal<AppTheme>(themes.light);
 const currentLocale = signal<UiLocale>(enUS);
+
+let themeSource: () => AppTheme = () => currentTheme();
+let localeSource: () => UiLocale = () => currentLocale();
 
 function normalizeLocale(locale?: UiLocale): UiLocale {
   if (!locale) {
@@ -25,26 +28,24 @@ function normalizeLocale(locale?: UiLocale): UiLocale {
 
 export function setUiTheme(theme: AppTheme): void {
   currentTheme.set(theme);
+  themeSource = () => currentTheme();
 }
 
 export function setUiLocale(locale?: UiLocale): void {
   currentLocale.set(normalizeLocale(locale));
+  localeSource = () => currentLocale();
 }
 
 export function FresnicaUiProvider(props: FresnicaUiProviderProps) {
-  effect(() => {
-    currentTheme.set(props.theme ?? themes.light);
-  });
-  effect(() => {
-    currentLocale.set(normalizeLocale(props.locale));
-  });
+  themeSource = () => props.theme ?? currentTheme();
+  localeSource = () => normalizeLocale(props.locale ?? currentLocale());
   return props.children;
 }
 
 export function useUiTheme(override?: AppTheme): AppTheme {
-  return override ?? currentTheme();
+  return override ?? themeSource();
 }
 
 export function useUiLocale(): UiLocale {
-  return currentLocale();
+  return localeSource();
 }
