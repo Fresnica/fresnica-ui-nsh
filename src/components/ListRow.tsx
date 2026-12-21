@@ -13,30 +13,41 @@ export type ListRowProps = {
   disabled?: boolean;
   last?: boolean;
   compact?: boolean;
+  selected?: boolean;
+  selectedBackgroundColor?: string;
+  accessibilityLabel?: string;
+  minHeight?: number;
+  paddingHorizontal?: number;
+  paddingVertical?: number;
+  borderBottomColor?: string;
 };
 
 export function ListRow(props: ListRowProps) {
   const theme = () => useUiTheme(props.theme);
   const interactive = () => Boolean(props.onPress);
-  const a11yLabel = () => (props.description ? `${props.title}, ${props.description}` : props.title);
+  const a11yLabel = () =>
+    props.accessibilityLabel ?? (props.description ? `${props.title}, ${props.description}` : props.title);
 
-  const rowContent = () => (
-    <View
-      style={{
-        minHeight: props.compact ? 54 : 64,
-        paddingHorizontal: 16,
-        paddingVertical: 10,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        backgroundColor: theme().colors.surface,
-        borderBottomWidth: props.last ? 0 : 1,
-        borderBottomColor: theme().colors.separator,
-        opacity: props.disabled ? 0.5 : 1,
-      }}
-    >
+  const rowStyle = () => ({
+    width: "100%" as const,
+    minHeight: props.minHeight ?? (props.compact ? 54 : 64),
+    paddingHorizontal: props.paddingHorizontal ?? 16,
+    paddingVertical: props.paddingVertical ?? 10,
+    flexDirection: "row" as const,
+    alignItems: "center" as const,
+    gap: 12,
+    backgroundColor: props.selected
+      ? (props.selectedBackgroundColor ?? theme().colors.surfaceRaised)
+      : theme().colors.surface,
+    borderBottomWidth: props.last ? 0 : 1,
+    borderBottomColor: props.borderBottomColor ?? theme().colors.separator,
+    opacity: props.disabled ? 0.5 : 1,
+  });
+
+  const innerContent = () => (
+    <>
       <If when={props.leading}>
-        {(el) => <View style={{ width: 40, alignItems: "center", justifyContent: "center" }}>{el()}</View>}
+        {(el) => <View style={{ alignItems: "center", justifyContent: "center" }}>{el()}</View>}
       </If>
       <View style={{ flex: 1, gap: 3 }}>
         <Text
@@ -62,22 +73,26 @@ export function ListRow(props: ListRowProps) {
         </If>
       </View>
       <If when={props.trailing}>
-        {(el) => <View style={{ minWidth: 24, alignItems: "flex-end", justifyContent: "center" }}>{el()}</View>}
+        {(el) => <View style={{ alignItems: "flex-end", justifyContent: "center" }}>{el()}</View>}
       </If>
-    </View>
+    </>
   );
 
   return (
-    <If when={interactive()} else={rowContent()}>
+    <If
+      when={interactive()}
+      else={<View style={rowStyle()}>{innerContent()}</View>}
+    >
       <NshButton
         accessibilityLabel={a11yLabel()}
         disabled={Boolean(props.disabled)}
         onPress={() => {
           if (!props.disabled) props.onPress?.();
         }}
-        style={{ padding: 0, backgroundColor: theme().colors.surface }}
+        activeStyle={{ backgroundColor: theme().colors.surfaceRaised }}
+        style={rowStyle()}
       >
-        {rowContent()}
+        {innerContent()}
       </NshButton>
     </If>
   );

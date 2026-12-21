@@ -40,7 +40,6 @@ export function Button(props: ButtonProps) {
     const v = variant();
     if (v === "primary") return t.colors.primary;
     if (v === "danger") return t.colors.negative;
-    if (v === "quiet") return "transparent";
     return "transparent";
   };
 
@@ -51,6 +50,23 @@ export function Button(props: ButtonProps) {
     if (v === "danger") return t.colors.negative;
     if (v === "secondary") return t.colors.primary;
     return "transparent";
+  };
+
+  const activeStyle = () => {
+    const t = theme();
+    const v = variant();
+    if (v === "primary") {
+      return {
+        backgroundColor: t.colors.primaryPressed,
+        borderColor: t.colors.primaryPressed,
+      };
+    }
+    if (v === "danger") {
+      return { opacity: 0.84 };
+    }
+    return {
+      backgroundColor: t.colors.surfaceRaised,
+    };
   };
 
   const foreground = () => {
@@ -68,6 +84,7 @@ export function Button(props: ButtonProps) {
       onPress={() => {
         if (!isDisabled()) props.onPress?.();
       }}
+      activeStyle={activeStyle()}
       style={{
         minWidth: 44,
         minHeight: minHeight(),

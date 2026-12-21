@@ -52,6 +52,9 @@ export function Field(props: FieldProps) {
         <If when={props.labelTrailing}>{(el) => el()}</If>
       </View>
       <View
+        focusWithinStyle={{
+          borderColor: visualState() === "error" ? theme().colors.negative : theme().colors.primary,
+        }}
         style={{
           minHeight: 48,
           paddingHorizontal: 16,

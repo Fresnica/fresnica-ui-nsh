@@ -10,6 +10,10 @@ export type ModalProps = {
   children: JSX.Element;
   onRequestClose: () => void;
   closeAccessibilityLabel?: string;
+  headerTrailing?: JSX.Element;
+  closeIcon?: JSX.Element;
+  maxHeight?: number | `${number}%`;
+  scrollMaxHeight?: number;
 };
 
 export function Modal(props: ModalProps) {
@@ -34,44 +38,76 @@ export function Modal(props: ModalProps) {
         height: 4,
         borderRadius: 2,
         backgroundColor: theme().colors.border,
+        alignSelf: "center",
+        marginTop: 8,
+        marginBottom: 4,
       }}
-      style={{
+      popupStyle={{
+        width: "100%",
+        maxHeight: props.maxHeight ?? "86%",
         backgroundColor: theme().colors.surface,
         borderTopLeftRadius: theme().radii.lg,
         borderTopRightRadius: theme().radii.lg,
-        paddingHorizontal: 20,
-        paddingBottom: 24,
-        paddingTop: 10,
-        gap: 16,
+        borderTopWidth: 1,
+        borderColor: theme().colors.separator,
+        paddingTop: 6,
+        paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
-      <View style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Text
+      <Scroll style={{ maxHeight: props.scrollMaxHeight ?? 560 }}>
+        <View
           style={{
-            flex: 1,
-            color: theme().colors.contentPrimary,
-            fontSize: theme().typography.sectionTitle,
-            fontWeight: "700",
+            paddingHorizontal: 18,
+            paddingTop: 6,
+            paddingBottom: 28,
+            gap: 14,
+            backgroundColor: theme().colors.surface,
           }}
         >
-          {props.title}
-        </Text>
-        <NshButton
-          accessibilityLabel={props.closeAccessibilityLabel ?? locale().close}
-          onPress={props.onRequestClose}
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 22,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Text style={{ color: theme().colors.contentSecondary, fontSize: 20 }}>×</Text>
-        </NshButton>
-      </View>
-      <Scroll>
-        <View style={{ gap: 16, paddingBottom: 8 }}>{props.children}</View>
+          <View
+            style={{
+              minHeight: 44,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+            }}
+          >
+            <Text
+              style={{
+                flex: 1,
+                color: theme().colors.contentPrimary,
+                fontSize: theme().typography.sectionTitle,
+                fontWeight: "700",
+              }}
+            >
+              {props.title}
+            </Text>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+              <If when={props.headerTrailing}>{(el) => el()}</If>
+              <NshButton
+                accessibilityLabel={props.closeAccessibilityLabel ?? locale().close}
+                onPress={props.onRequestClose}
+                activeStyle={{ backgroundColor: theme().colors.surfaceRaised }}
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 22,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <If
+                  when={props.closeIcon}
+                  else={<Text style={{ color: theme().colors.contentSecondary, fontSize: 20 }}>×</Text>}
+                >
+                  {(el) => el()}
+                </If>
+              </NshButton>
+            </View>
+          </View>
+          {props.children}
+        </View>
       </Scroll>
     </Sheet>
   );

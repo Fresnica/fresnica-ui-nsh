@@ -1,4 +1,6 @@
 .nsh/
+test-app/.nsh/
+test-app/nsh.lock
 node_modules/
 target/
 *.log

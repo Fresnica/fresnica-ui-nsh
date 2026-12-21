@@ -35,27 +35,41 @@ assert.match(button, /radii\.base/);
 assert.match(button, /typography\.action/);
 assert.match(button, /v === "danger"/);
 assert.match(button, /v === "secondary"/);
-assert.match(button, /v === "quiet"/);
+assert.match(button, /activeStyle/);
+assert.match(button, /primaryPressed/);
+assert.match(button, /surfaceRaised/);
 assert.match(button, /minHeight:/);
+
+const iconButton = read('src/components/IconButton.tsx');
+assert.match(iconButton, /activeStyle/);
+assert.match(iconButton, /surfaceRaised/);
 
 const field = read('src/components/Field.tsx');
 assert.match(field, /radii\.control/);
 assert.match(field, /sizes\.border/);
 assert.match(field, /typography\.body/);
 assert.match(field, /minHeight: 48/);
+assert.match(field, /focusWithinStyle/);
 
 const header = read('src/components/Header.tsx');
 assert.match(header, /minHeight: 56/);
 assert.match(header, /typography\.screenTitle/);
+assert.match(header, /position: "absolute"/);
+assert.match(header, /pointerEvents: "none"/);
+assert.match(header, /activeStyle/);
 
 const listRow = read('src/components/ListRow.tsx');
 assert.match(listRow, /64/);
 assert.match(listRow, /typography\.body/);
 assert.match(listRow, /typography\.supporting/);
+assert.match(listRow, /selected/);
+assert.match(listRow, /activeStyle/);
+assert.match(listRow, /surfaceRaised/);
 
 const seg = read('src/components/SegmentedControl.tsx');
 assert.match(seg, /minHeight: 50/);
 assert.match(seg, /typography\.supporting/);
+assert.match(seg, /activeStyle/);
 
 const badge = read('src/components/StatusBadge.tsx');
 assert.match(badge, /radii\.pill/);
@@ -63,6 +77,9 @@ assert.match(badge, /minHeight: 28/);
 
 const modal = read('src/components/Modal.tsx');
 assert.match(modal, /Sheet/);
+assert.match(modal, /popupStyle/);
+assert.match(modal, /headerTrailing/);
 assert.match(modal, /typography\.sectionTitle/);
+assert.match(modal, /activeStyle/);
 
 console.log(`Component contract checks passed (${expectedComponents.length}/15 components)`);

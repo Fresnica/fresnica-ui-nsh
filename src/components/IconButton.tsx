@@ -20,6 +20,7 @@ export function IconButton(props: IconButtonProps) {
       onPress={() => {
         if (!props.disabled) props.onPress?.();
       }}
+      activeStyle={{ backgroundColor: theme().colors.surfaceRaised }}
       style={{
         width: 44,
         height: 44,

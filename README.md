@@ -7,11 +7,12 @@ NSH `0.10+` adapter for the **Fresnica** design system, mirroring `@fresnica/ui-
 - **Token contract** (verbatim from `@fresnica/ui-native`): `generatedTokens`, `nativeThemeColors.{light,dark}`, `nativeColorRoles`, `semanticColorRoles`, `resolveTheme`, `themes`.
 - **Context & locales**: `FresnicaUiProvider`, `useUiTheme`, `useUiLocale`, `setUiTheme`, `setUiLocale`, `enUS`, `zhCN`, `zhTW`.
 - **15 components**: `Button`, `Divider`, `Field`, `Header`, `IconButton`, `InlineMessage`, `ListRow`, `Modal`, `Progress`, `Screen`, `SegmentedControl`, `Skeleton`, `StateView`, `StatusBadge`, `Typography`.
+- **Native interaction states**: `activeStyle` (`primaryPressed` / `surfaceRaised`) on interactive controls, `focusWithinStyle` on `Field`, true full-width centered `Header` title overlay, and `Sheet` `popupStyle` + `headerTrailing` support in `Modal`.
 
 ## Usage in an NSH app
 
 ```bash
-nsh add github:Fresnica/fresnica-ui-nsh
+nsh add https://github.com/Fresnica/fresnica-ui-nsh.git --tag v1.2.0
 ```
 
 ```tsx
@@ -22,6 +23,7 @@ import { FresnicaUiProvider, themes, Button, enUS } from "fresnica-ui-nsh";
 
 ```bash
 npm test
+nsh check test-app && nsh test test-app
 ```
 
-Runs `test-theme.mjs`, `check-native-contrast.mjs` (WCAG AA contrast gate), and `test-component-contracts.mjs` (1:1 contract parity check).
+Runs `test-theme.mjs`, `check-native-contrast.mjs` (WCAG AA contrast gate), `test-component-contracts.mjs` (contract & state parity check), and headless NSH render/interaction tests across all 15 components plus `FresnicaUiProvider`.

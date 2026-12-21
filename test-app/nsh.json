@@ -1,0 +1,11 @@
+{
+  "name": "FresnicaUiTest",
+  "id": "com.fresnica.ui.test",
+  "version": "1.2.0",
+  "build": 1,
+  "dependencies": {
+    "fresnica-ui-nsh": {
+      "path": ".."
+    }
+  }
+}

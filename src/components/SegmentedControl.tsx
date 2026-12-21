@@ -34,6 +34,7 @@ export function SegmentedControl(props: SegmentedControlProps) {
             <NshButton
               accessibilityLabel={`${props.accessibilityLabel}, ${seg().label}`}
               onPress={() => props.onChange(seg().key)}
+              activeStyle={{ opacity: 0.85 }}
               style={{
                 minHeight: 44,
                 minWidth: 44,
